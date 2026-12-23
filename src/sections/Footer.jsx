@@ -3,21 +3,21 @@ import brandLogo from '../assets/bb-estate-stay-logo.jpeg'
 import varaLogo from '../assets/vara-logo(OG).jpeg'
 
 const WHATSAPP_HREF = 'https://wa.me/919535661590'
-const VARA_INSTAGRAM_HREF =
-  'https://www.instagram.com/vara.labs?igsh=MWx6dnBnamdzbWRtNA=='
+const VARA_SITE_HREF = 'https://www.varalabs.in/'
 
 function Footer() {
   return (
     <footer className="site-footer">
       <Container className="footer-inner">
         <a
-          href={VARA_INSTAGRAM_HREF}
+          href={VARA_SITE_HREF}
           className="footer-vara"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="VARA on Instagram"
+          aria-label="Website by Vara"
         >
-          <img src={varaLogo} alt="VARA Labs circular logo mark" className="footer-vara-mark" width="44" height="44" />
+          <img src={varaLogo} alt="" className="footer-vara-mark" width="44" height="44" />
+          <span className="footer-vara-text">Website by Vara</span>
         </a>
         <div className="footer-brand-block">
           <h3 className="footer-brand">
