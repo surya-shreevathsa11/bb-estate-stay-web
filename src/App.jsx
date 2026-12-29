@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useState } from 'react'
 import { CartProvider } from './context/CartProvider.jsx'
+import ChatWidget from './components/ChatWidget'
 import HomePage from './pages/HomePage'
 import CartPage from './pages/CartPage'
 import MyBookingsPage from './pages/MyBookingsPage'
@@ -34,7 +35,12 @@ function App() {
   if (route === 'cart') page = <CartPage />
   if (route === 'my-bookings') page = <MyBookingsPage />
 
-  return <CartProvider>{page}</CartProvider>
+  return (
+    <CartProvider>
+      {page}
+      <ChatWidget />
+    </CartProvider>
+  )
 }
 
 export default App
