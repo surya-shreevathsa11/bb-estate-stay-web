@@ -74,6 +74,29 @@ export function verifyGuestPayment(payload, token) {
   })
 }
 
+/** Guest ↔ villa chat. The server reads the property from the JWT, so no slug is sent. */
+export function getChat(token) {
+  return guestAuthorizedFetch('/api/guest/chat', token)
+}
+
+export function getOlderChatMessages(before, token) {
+  return guestAuthorizedFetch(
+    `/api/guest/chat/messages?before=${encodeURIComponent(before)}`,
+    token,
+  )
+}
+
+export function sendChatMessage(body, token) {
+  return guestAuthorizedFetch('/api/guest/chat/messages', token, {
+    method: 'POST',
+    body: JSON.stringify({ body }),
+  })
+}
+
+export function markChatRead(token) {
+  return guestAuthorizedFetch('/api/guest/chat/read', token, { method: 'POST' })
+}
+
 export {
   ApiError,
   API_BASE_URL,
